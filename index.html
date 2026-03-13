@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Tổng Kho Vật Tư - TUẤN BẰNG</title>
+    
+    <!-- PWA Primary Config -->
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/8zF3c24h/image.png" crossorigin="anonymous" />
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/8zF3c24h/image.png" crossorigin="anonymous" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0f0f0f" />
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- iOS Specific -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="QLVT-TB">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://i.postimg.cc">
+    <link rel="preload" as="image" href="https://i.postimg.cc/8zF3c24h/image.png" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-red': '#DA291C',
+              'brand-dark': '#0f0f0f',
+              'brand-purple': '#bf00ff',
+              'brand-orange': '#FF8C00',
+              'brand-green': '#38761d',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "path": "https://esm.sh/path@^0.12.7",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.3",
+    "vite-plugin-pwa": "https://esm.sh/vite-plugin-pwa@^1.2.0",
+    "workbox-precaching": "https://esm.sh/workbox-precaching@^7.4.0",
+    "webworker": "https://esm.sh/webworker@^0.8.4",
+    "@tanstack/react-query": "https://esm.sh/@tanstack/react-query@^5.90.20",
+    "@tanstack/react-query-persist-client": "https://esm.sh/@tanstack/react-query-persist-client@^5.90.22",
+    "idb-keyval": "https://esm.sh/idb-keyval@^6.2.2",
+    "zustand": "https://esm.sh/zustand@^5.0.11",
+    "zustand/": "https://esm.sh/zustand@^5.0.11/",
+    "vitest": "https://esm.sh/vitest@^4.0.18",
+    "@testing-library/react": "https://esm.sh/@testing-library/react@^16.3.2",
+    "react-hook-form": "https://esm.sh/react-hook-form@^7.71.1",
+    "zod": "https://esm.sh/zod@^4.3.6"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-dark overflow-hidden select-none">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
