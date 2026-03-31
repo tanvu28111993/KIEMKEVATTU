@@ -19,20 +19,25 @@ export const LoginScreen: React.FC = () => {
   useEffect(() => {
     console.log("System: Starting data prefetch...");
 
-    // 1. Prefetch Inventory (Tồn kho)
-    queryClient.prefetchQuery({
-        queryKey: ['inventory'],
-        queryFn: () => fetchInventoryData(queryClient)
-    });
+    // 1. Prefetch Inventory (Tồn kho) - DELAYED by 1.5s
+    // Việc trì hoãn giúp ưu tiên băng thông cho Login và Metadata
+    const timer = setTimeout(() => {
+      console.log("System: Prefetching Inventory (Heavy Data)...");
+      queryClient.prefetchQuery({
+          queryKey: ['inventory'],
+          queryFn: () => fetchInventoryData(queryClient)
+      });
+    }, 1500);
 
-    // 2. Prefetch Metadata (NCC, NSX, Loại giấy...)
-    // Sử dụng staleTime: 0 để ép buộc tải mới từ Google Sheet mỗi khi vào màn hình Login
-    // Điều này đảm bảo dữ liệu danh mục luôn mới nhất khi bắt đầu phiên làm việc
+    // 2. Prefetch Metadata (NCC, NSX, Loại giấy...) - IMMEDIATE
+    // Ưu tiên Metadata để các menu chọn sẵn sàng ngay khi vào app
     queryClient.prefetchQuery({
         queryKey: ['metadata'],
         queryFn: () => InventoryService.fetchMetaData(),
         staleTime: 0 
     });
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
